@@ -1,0 +1,13 @@
+{
+  "crude_import_dependence_pct": 88,
+  "spr_days_cover": 9.5,
+  "daily_consumption_kbd": 5400,
+  "avg_diesel_price_inr_l": 90.0,
+  "avg_petrol_price_inr_l": 100.0,
+  "mckinsey_stabilization_gap_days": 47,
+  "notes": [
+    "SPR ~9.5 days national cover (PPAC/IEA public reports).",
+    "India ~88% crude import dependent.",
+    "McKinsey: economies without automated rerouting took ~47 days longer to stabilize."
+  ]
+}

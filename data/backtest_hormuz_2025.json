@@ -1,0 +1,24 @@
+{
+  "id": "hormuz_2025",
+  "title": "2025 US–Iran Standoff — Strait of Hormuz",
+  "corridor": "hormuz",
+  "alert_threshold": 60,
+  "source_note": "Daily signal reconstruction based on public reporting of the June 2025 US–Iran standoff (Brent +8% single-session move). Prices approximate; signals illustrative of the escalation SETU fuses in real time.",
+  "series": [
+    {"date": "2025-06-05", "brent": 74.1, "price_vol_pct": 0.4, "event_tone": -1.0, "event_count": 1, "sanctions_flags": 0, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-06", "brent": 74.3, "price_vol_pct": 0.3, "event_tone": -1.2, "event_count": 1, "sanctions_flags": 0, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-07", "brent": 74.0, "price_vol_pct": 0.5, "event_tone": -1.5, "event_count": 2, "sanctions_flags": 0, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-08", "brent": 74.6, "price_vol_pct": 0.8, "event_tone": -2.2, "event_count": 3, "sanctions_flags": 0, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-09", "brent": 74.9, "price_vol_pct": 1.0, "event_tone": -2.8, "event_count": 3, "sanctions_flags": 1, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-10", "brent": 75.2, "price_vol_pct": 1.2, "event_tone": -3.4, "event_count": 4, "sanctions_flags": 1, "ais_anomalies": 0, "is_shock": false},
+    {"date": "2025-06-11", "brent": 75.6, "price_vol_pct": 1.4, "event_tone": -3.9, "event_count": 5, "sanctions_flags": 1, "ais_anomalies": 1, "is_shock": false},
+    {"date": "2025-06-12", "brent": 75.9, "price_vol_pct": 1.6, "event_tone": -4.4, "event_count": 6, "sanctions_flags": 1, "ais_anomalies": 1, "is_shock": false},
+    {"date": "2025-06-13", "brent": 76.4, "price_vol_pct": 2.0, "event_tone": -5.1, "event_count": 7, "sanctions_flags": 1, "ais_anomalies": 2, "is_shock": false},
+    {"date": "2025-06-14", "brent": 76.8, "price_vol_pct": 2.3, "event_tone": -5.6, "event_count": 8, "sanctions_flags": 2, "ais_anomalies": 2, "is_shock": false},
+    {"date": "2025-06-15", "brent": 77.1, "price_vol_pct": 2.5, "event_tone": -6.0, "event_count": 8, "sanctions_flags": 2, "ais_anomalies": 2, "is_shock": false},
+    {"date": "2025-06-16", "brent": 77.5, "price_vol_pct": 2.8, "event_tone": -6.3, "event_count": 9, "sanctions_flags": 2, "ais_anomalies": 3, "is_shock": false},
+    {"date": "2025-06-17", "brent": 83.7, "price_vol_pct": 8.1, "event_tone": -7.4, "event_count": 11, "sanctions_flags": 2, "ais_anomalies": 3, "is_shock": true},
+    {"date": "2025-06-18", "brent": 84.9, "price_vol_pct": 1.4, "event_tone": -7.0, "event_count": 10, "sanctions_flags": 2, "ais_anomalies": 3, "is_shock": false},
+    {"date": "2025-06-19", "brent": 82.6, "price_vol_pct": 2.7, "event_tone": -6.2, "event_count": 8, "sanctions_flags": 2, "ais_anomalies": 2, "is_shock": false}
+  ]
+}

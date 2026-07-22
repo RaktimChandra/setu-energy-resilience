@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hormuz",
+    "name": "Strait of Hormuz",
+    "india_import_share": 0.42,
+    "chokepoint": [56.25, 26.57],
+    "polygon": [[55.9, 26.0], [56.9, 26.2], [56.7, 27.1], [55.7, 26.9]],
+    "base_risk": 34,
+    "description": "Primary Gulf transit route for Middle East crude (Saudi, Iraq, UAE, Kuwait)."
+  },
+  {
+    "id": "bab_el_mandeb",
+    "name": "Bab-el-Mandeb / Red Sea",
+    "india_import_share": 0.11,
+    "chokepoint": [43.33, 12.58],
+    "polygon": [[43.0, 12.2], [43.7, 12.4], [43.6, 13.1], [42.9, 12.9]],
+    "base_risk": 46,
+    "description": "Red Sea route exposed to Houthi attack activity; Suez-bound flows."
+  },
+  {
+    "id": "malacca",
+    "name": "Strait of Malacca",
+    "india_import_share": 0.08,
+    "chokepoint": [100.35, 2.5],
+    "polygon": [[99.8, 2.0], [100.9, 2.2], [100.7, 3.1], [99.6, 2.9]],
+    "base_risk": 22,
+    "description": "East-of-India route for Russian/US crude via SE Asia."
+  },
+  {
+    "id": "cape",
+    "name": "Cape of Good Hope",
+    "india_import_share": 0.09,
+    "chokepoint": [20.0, -34.8],
+    "polygon": [[18.5, -35.5], [21.5, -35.2], [21.3, -34.0], [18.3, -34.3]],
+    "base_risk": 12,
+    "description": "Long-haul reroute alternative avoiding Hormuz/Red Sea chokepoints."
+  }
+]

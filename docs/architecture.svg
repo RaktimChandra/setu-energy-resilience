@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#070B16"/>
+    </linearGradient>
+    <style>
+      .t{fill:#E2E8F0} .m{fill:#94A3B8} .s{fill:#64748B} .mono{font-family:'JetBrains Mono',monospace}
+      .layer{fill:#111A2E;stroke:#1E293B}
+      .node{fill:#0F1629;stroke:#243043}
+      .h{font-weight:700} .lab{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    </style>
+    <marker id="arw" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#3B4A63"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="720" fill="url(#bg)"/>
+  <!-- title -->
+  <g transform="translate(40,42)">
+    <rect x="0" y="-22" width="30" height="30" rx="7" fill="#10B98122"/>
+    <text x="8" y="0" font-size="18" fill="#10B981">⚓</text>
+    <text x="44" y="-4" class="t h" font-size="20">SETU</text>
+    <text x="44" y="14" class="s" font-size="12">Strategic Energy Threat &amp; Resilience Unit — System Architecture</text>
+    <text x="960" y="4" text-anchor="end" class="s lab">distributed · rate-limited · fault-tolerant</text>
+  </g>
+
+  <!-- LAYER 1: Frontend -->
+  <g transform="translate(40,90)">
+    <rect class="layer" width="920" height="78" rx="12"/>
+    <text x="16" y="24" class="s lab">Command Center — Client</text>
+    <g font-size="12.5" class="t">
+      <rect class="node" x="16" y="34" width="180" height="30" rx="7"/><text x="30" y="54">React · Vite · TypeScript</text>
+      <rect class="node" x="208" y="34" width="200" height="30" rx="7"/><text x="222" y="54">MapLibre GL + deck.gl twin</text>
+      <rect class="node" x="420" y="34" width="170" height="30" rx="7"/><text x="434" y="54">Framer Motion · Tailwind</text>
+      <rect class="node" x="602" y="34" width="150" height="30" rx="7"/><text x="616" y="54">WebSocket client</text>
+      <rect class="node" x="764" y="34" width="140" height="30" rx="7"/><text x="778" y="54">TanStack Query</text>
+    </g>
+  </g>
+  <line x1="500" y1="168" x2="500" y2="196" stroke="#3B4A63" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="512" y="186" class="s" font-size="11">REST + WS</text>
+
+  <!-- LAYER 2: Gateway -->
+  <g transform="translate(40,198)">
+    <rect class="layer" width="920" height="72" rx="12"/>
+    <text x="16" y="24" class="s lab">API Gateway — FastAPI (async)</text>
+    <g font-size="12.5" class="t">
+      <rect class="node" x="16" y="32" width="150" height="30" rx="7"/><text x="30" y="52">JWT · CORS</text>
+      <rect class="node" x="178" y="32" width="250" height="30" rx="7"/><text x="192" y="52">Redis token-bucket rate limiting</text>
+      <rect class="node" x="440" y="32" width="210" height="30" rx="7"/><text x="454" y="52">Read-through cache + snapshot</text>
+      <rect class="node" x="662" y="32" width="242" height="30" rx="7"/><text x="676" y="52">WebSocket fan-out · health · logs</text>
+    </g>
+  </g>
+  <line x1="500" y1="270" x2="500" y2="298" stroke="#3B4A63" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <!-- LAYER 3: Agents -->
+  <g transform="translate(40,300)">
+    <rect class="layer" width="920" height="96" rx="12"/>
+    <text x="16" y="24" class="s lab">Multi-Agent Orchestrator (supervisor)</text>
+    <g font-size="12" class="t" text-anchor="middle">
+      <rect class="node" x="16"  y="34" width="140" height="46" rx="8" stroke="#F59E0B55"/><text x="86" y="54">Risk Scoring</text><text x="86" y="70" class="s" font-size="10">explainable</text>
+      <rect class="node" x="168" y="34" width="140" height="46" rx="8" stroke="#F59E0B55"/><text x="238" y="54">Scenario</text><text x="238" y="70" class="s" font-size="10">cascade sim</text>
+      <rect class="node" x="320" y="34" width="150" height="46" rx="8" stroke="#10B98155"/><text x="395" y="54">Procurement</text><text x="395" y="70" class="s" font-size="10">executable plan</text>
+      <rect class="node" x="482" y="34" width="140" height="46" rx="8" stroke="#38BDF855"/><text x="552" y="54">SPR Optimizer</text><text x="552" y="70" class="s" font-size="10">drawdown</text>
+      <rect class="node" x="634" y="34" width="130" height="46" rx="8"/><text x="699" y="54">Reporting</text><text x="699" y="70" class="s" font-size="10">brief · PDF</text>
+      <rect class="node" x="776" y="34" width="128" height="46" rx="8"/><text x="840" y="54">Backtest</text><text x="840" y="70" class="s" font-size="10">lead-time</text>
+    </g>
+  </g>
+  <line x1="500" y1="396" x2="500" y2="424" stroke="#3B4A63" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="512" y="414" class="s" font-size="11">Redis Streams bus + workers</text>
+
+  <!-- LAYER 4: Ingestion -->
+  <g transform="translate(40,426)">
+    <rect class="layer" width="920" height="80" rx="12"/>
+    <text x="16" y="24" class="s lab">Streaming Ingestion — fault-tolerant workers</text>
+    <g font-size="12.5" class="t" text-anchor="middle">
+      <rect class="node" x="16"  y="34" width="200" height="34" rx="8"/><text x="116" y="56">AIS tanker positions</text>
+      <rect class="node" x="228" y="34" width="210" height="34" rx="8"/><text x="333" y="56">GDELT geopolitical events</text>
+      <rect class="node" x="450" y="34" width="200" height="34" rx="8"/><text x="550" y="56">OFAC sanctions list</text>
+      <rect class="node" x="662" y="34" width="242" height="34" rx="8"/><text x="783" y="56">Brent / WTI prices</text>
+    </g>
+  </g>
+  <line x1="500" y1="506" x2="500" y2="534" stroke="#3B4A63" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <!-- LAYER 5: Data -->
+  <g transform="translate(40,536)">
+    <rect class="layer" width="920" height="80" rx="12"/>
+    <text x="16" y="24" class="s lab">Data Layer</text>
+    <g font-size="12.5" class="t" text-anchor="middle">
+      <rect class="node" x="16"  y="34" width="220" height="34" rx="8"/><text x="126" y="56">PostgreSQL + PostGIS (twin)</text>
+      <rect class="node" x="248" y="34" width="200" height="34" rx="8"/><text x="348" y="56">TimescaleDB (series)</text>
+      <rect class="node" x="460" y="34" width="200" height="34" rx="8"/><text x="560" y="56">pgvector (RAG corpus)</text>
+      <rect class="node" x="672" y="34" width="232" height="34" rx="8"/><text x="788" y="56">Redis (cache · bus · limits)</text>
+    </g>
+  </g>
+
+  <!-- integrity sidebar -->
+  <g transform="translate(40,636)">
+    <rect width="920" height="56" rx="12" fill="#0E1830" stroke="#1E293B"/>
+    <text x="16" y="24" class="s lab">Cross-cutting</text>
+    <text x="16" y="44" class="m" font-size="12.5">Hash-chained tamper-evident Decision Ledger · graceful degradation (cached snapshots) · Dockerized services · K8s-ready horizontal scaling</text>
+  </g>
+</svg>

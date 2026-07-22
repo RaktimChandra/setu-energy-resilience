@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {"id": "saudi_arab_light", "name": "Arab Light (Saudi)", "grade": "medium_sour", "corridor": "hormuz", "base_premium_usd_bbl": 0.0},
+    {"id": "iraq_basrah", "name": "Basrah Medium (Iraq)", "grade": "medium_sour", "corridor": "hormuz", "base_premium_usd_bbl": -0.6},
+    {"id": "uae_murban", "name": "Murban (UAE)", "grade": "light_sweet", "corridor": "hormuz", "base_premium_usd_bbl": 0.8},
+    {"id": "us_wti", "name": "WTI Midland (US)", "grade": "light_sweet", "corridor": "cape", "base_premium_usd_bbl": 3.4},
+    {"id": "nigeria_bonny", "name": "Bonny Light (Nigeria)", "grade": "light_sweet", "corridor": "cape", "base_premium_usd_bbl": 2.1},
+    {"id": "russia_urals", "name": "Urals (Russia)", "grade": "medium_sour", "corridor": "malacca", "base_premium_usd_bbl": -4.5},
+    {"id": "brazil_tupi", "name": "Tupi (Brazil)", "grade": "medium_sour", "corridor": "cape", "base_premium_usd_bbl": 1.2}
+  ],
+  "compatibility": {
+    "heavy_sour": ["heavy_sour", "medium_sour"],
+    "medium_sour": ["medium_sour", "light_sweet"],
+    "light_sweet": ["light_sweet"]
+  }
+}

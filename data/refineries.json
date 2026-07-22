@@ -1,0 +1,8 @@
+[
+  {"id": "jamnagar", "name": "Jamnagar", "operator": "Reliance", "lat": 22.35, "lon": 69.85, "capacity_kbd": 1240, "grades": ["heavy_sour", "medium_sour", "light_sweet"]},
+  {"id": "vadinar", "name": "Vadinar", "operator": "Nayara Energy", "lat": 22.28, "lon": 69.72, "capacity_kbd": 405, "grades": ["heavy_sour", "medium_sour"]},
+  {"id": "paradip", "name": "Paradip", "operator": "IOCL", "lat": 20.27, "lon": 86.61, "capacity_kbd": 300, "grades": ["heavy_sour", "medium_sour"]},
+  {"id": "mangalore", "name": "Mangalore", "operator": "MRPL", "lat": 12.92, "lon": 74.86, "capacity_kbd": 300, "grades": ["medium_sour", "light_sweet"]},
+  {"id": "kochi", "name": "Kochi", "operator": "BPCL", "lat": 9.93, "lon": 76.27, "capacity_kbd": 310, "grades": ["medium_sour", "light_sweet"]},
+  {"id": "panipat", "name": "Panipat", "operator": "IOCL", "lat": 29.39, "lon": 76.97, "capacity_kbd": 300, "grades": ["medium_sour"]}
+]

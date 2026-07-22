@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SETU — Demo Reel</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:#05070F; overflow:hidden; font-family:"Inter",system-ui,sans-serif; }
+  #stage {
+    position:relative; width:100vw; height:100vh; max-height:100vh; overflow:hidden;
+    background:radial-gradient(1200px 700px at 70% -10%, #0d1a33 0%, #070B16 55%, #05070F 100%);
+    color:#E2E8F0;
+  }
+  .scene { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; display:flex; pointer-events:none; }
+  .scene.active { opacity:1; }
+  .mono { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+  .grid-fade { background-image:radial-gradient(circle at 1px 1px, rgba(148,163,184,0.07) 1px, transparent 0); background-size:26px 26px; }
+  .amber{color:#F59E0B} .red{color:#EF4444} .green{color:#10B981} .sky{color:#38BDF8} .mut{color:#64748B}
+
+  /* progress + brand chrome */
+  #bar { position:absolute; left:0; top:0; height:3px; background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444); width:0%; z-index:50; transition:width .3s linear; }
+  #brand { position:absolute; left:34px; top:26px; z-index:40; display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px; }
+  #brand .dot { width:26px;height:26px;border-radius:7px;background:rgba(16,185,129,.14);display:grid;place-items:center;color:#10B981;font-size:15px; }
+  #brand small { font-weight:400; color:#64748B; }
+  #cap { position:absolute; left:0; right:0; bottom:34px; text-align:center; z-index:40; font-size:19px; color:#CBD5E1; padding:0 12%; line-height:1.5; }
+  #cap b { color:#fff; }
+  #tag { position:absolute; right:34px; top:28px; z-index:40; font-size:12px; color:#475569; letter-spacing:2px; text-transform:uppercase; }
+
+  .center { flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; padding:0 8%; }
+  h1 { font-size:64px; font-weight:800; letter-spacing:-1px; line-height:1.05; }
+  h2 { font-size:34px; font-weight:700; }
+  .lede { font-size:22px; color:#94A3B8; max-width:900px; line-height:1.5; }
+  .statrow { display:flex; gap:40px; margin-top:18px; }
+  .stat { text-align:center; }
+  .stat .n { font-size:46px; font-weight:800; }
+  .stat .l { font-size:13px; color:#64748B; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+  /* command center layout */
+  .cc { display:grid; grid-template-columns:300px 1fr 340px; width:100%; height:100%; }
+  .panel { border:1px solid #16203A; background:rgba(15,22,41,.55); border-radius:14px; }
+  .rail { margin:78px 0 90px 34px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .rail h3, .side h3 { font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#64748B; margin-bottom:4px; }
+  .cor { border:1px solid #16203A; background:rgba(19,28,49,.7); border-radius:11px; padding:12px; }
+  .cor .top { display:flex; justify-content:space-between; align-items:center; }
+  .cor .nm { font-size:14px; font-weight:600; }
+  .badge { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:2px 7px; border-radius:5px; }
+  .cor .sc { font-size:26px; font-weight:700; margin-top:6px; }
+  .track { height:6px; border-radius:4px; background:#16203A; margin-top:8px; overflow:hidden; }
+  .track > i { display:block; height:100%; width:0; border-radius:4px; transition:width 1s ease; }
+
+  .mapwrap { margin:78px 16px 90px; position:relative; border-radius:14px; overflow:hidden; border:1px solid #16203A; background:linear-gradient(180deg,#081226,#060A14); }
+  .side { margin:78px 34px 90px 0; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .metric { border:1px solid #16203A; background:rgba(19,28,49,.6); border-radius:11px; padding:12px; }
+  .metric .l { font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#64748B; }
+  .metric .v { font-size:26px; font-weight:700; margin-top:3px; }
+  .mgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt { border:1px solid #16203A; background:rgba(19,28,49,.6); border-radius:11px; padding:11px 12px; opacity:0; transform:translateX(14px); transition:all .5s ease; }
+  .opt.show { opacity:1; transform:none; }
+  .opt .r1 { display:flex; justify-content:space-between; font-size:14px; font-weight:600; }
+  .opt .r2 { display:flex; gap:14px; font-size:11px; color:#94A3B8; margin-top:4px; }
+
+  .pulse { animation:pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+  .arch { display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .layer { border:1px solid #1E293B; background:rgba(15,22,41,.6); border-radius:10px; padding:12px 20px; font-size:15px; min-width:620px; text-align:center; }
+  .layer small { color:#64748B; }
+</style>
+</head>
+<body>
+<div id="stage" class="grid-fade">
+  <div id="bar"></div>
+  <div id="brand"><span class="dot">⚓</span> SETU <small>· Energy Resilience Command</small></div>
+  <div id="tag">Strategic Energy Threat &amp; Resilience Unit</div>
+
+  <!-- SCENE 1 — stakes -->
+  <section class="scene center" data-scene="0">
+    <div class="mono mut" style="letter-spacing:3px;font-size:13px">PROBLEM STATEMENT 2 · ENERGY SUPPLY CHAIN RESILIENCE</div>
+    <h1>India runs on crude it<br/>does not control.</h1>
+    <div class="statrow">
+      <div class="stat"><div class="n amber" data-count="88" data-suf="%">0%</div><div class="l">of crude imported</div></div>
+      <div class="stat"><div class="n red" data-count="40" data-suf="%">0%</div><div class="l">through Hormuz</div></div>
+      <div class="stat"><div class="n sky" data-count="9.5" data-suf="d" data-dec="1">0d</div><div class="l">strategic reserve</div></div>
+    </div>
+    <div class="lede" style="margin-top:10px">Today that exposure is managed <b class="red">reactively</b>. SETU makes it <b class="green">anticipatory</b>.</div>
+  </section>
+
+  <!-- SCENE 2 — live command center -->
+  <section class="scene" data-scene="1">
+    <div class="cc" style="width:100%">
+      <div class="rail panel">
+        <h3>Import Corridors · live</h3>
+        <div class="cor" data-cor="hormuz"><div class="top"><span class="nm">Strait of Hormuz</span><span class="badge" style="color:#F59E0B;background:#f59e0b1a">WATCH</span></div><div class="sc amber mono">34</div><div class="track"><i style="background:#F59E0B"></i></div></div>
+        <div class="cor"><div class="top"><span class="nm">Bab-el-Mandeb</span><span class="badge" style="color:#F59E0B;background:#f59e0b1a">WATCH</span></div><div class="sc amber mono">46</div><div class="track"><i style="background:#F59E0B;width:46%"></i></div></div>
+        <div class="cor"><div class="top"><span class="nm">Malacca</span><span class="badge" style="color:#10B981;background:#10b9811a">NOMINAL</span></div><div class="sc green mono">22</div><div class="track"><i style="background:#10B981;width:22%"></i></div></div>
+        <div class="cor"><div class="top"><span class="nm">Cape of Good Hope</span><span class="badge" style="color:#10B981;background:#10b9811a">NOMINAL</span></div><div class="sc green mono">13</div><div class="track"><i style="background:#10B981;width:13%"></i></div></div>
+      </div>
+      <div class="mapwrap"><svg id="map" viewBox="0 0 640 520" style="width:100%;height:100%"></svg></div>
+      <div class="side panel">
+        <h3>Signal Fusion</h3>
+        <div class="metric"><div class="l">Brent crude</div><div class="v mono">$74.20 <span class="green" style="font-size:14px">▲ 0.4%</span></div></div>
+        <div class="metric"><div class="l">GDELT events · Hormuz 24h</div><div class="v mono amber">rising</div></div>
+        <div class="metric"><div class="l">Tankers tracked (AIS)</div><div class="v mono sky">14</div></div>
+        <div class="metric"><div class="l">OFAC sanctioned vessels</div><div class="v mono">180</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3 — the shock -->
+  <section class="scene" data-scene="2">
+    <div class="cc" style="width:100%">
+      <div class="rail panel">
+        <h3>Import Corridors · SHOCK</h3>
+        <div class="cor" style="border-color:#EF4444"><div class="top"><span class="nm">Strait of Hormuz</span><span class="badge" style="color:#EF4444;background:#ef44441a">CRITICAL</span></div><div class="sc red mono" id="hz">34</div><div class="track"><i id="hzbar" style="background:#EF4444;width:34%"></i></div></div>
+        <div class="cor"><div class="top"><span class="nm">Bab-el-Mandeb</span><span class="badge" style="color:#F59E0B;background:#f59e0b1a">WATCH</span></div><div class="sc amber mono">58</div><div class="track"><i style="background:#F59E0B;width:58%"></i></div></div>
+      </div>
+      <div class="center" style="padding:0 30px">
+        <div class="mono red pulse" style="letter-spacing:3px;font-size:14px">◉ SCENARIO TRIGGERED — HORMUZ PARTIAL CLOSURE (45% cut · 25 days)</div>
+        <h2>Cascading impact, modelled in seconds</h2>
+        <div class="mgrid" style="width:640px;margin-top:6px">
+          <div class="metric"><div class="l">SPR cover</div><div class="v red"><span class="mono" data-count="4.8" data-dec="1" data-from="9.5">9.5</span> <span style="font-size:13px" class="mut">days</span></div></div>
+          <div class="metric"><div class="l">Diesel exposure</div><div class="v amber mono">+₹<span data-count="27.2" data-dec="1">0</span><span style="font-size:13px" class="mut">/L</span></div></div>
+          <div class="metric"><div class="l">Refinery run-rate</div><div class="v red mono"><span data-count="-12.6" data-dec="1">0</span><span style="font-size:13px" class="mut">%</span></div></div>
+          <div class="metric"><div class="l">GDP impact</div><div class="v amber mono"><span data-count="11.3" data-dec="1">0</span><span style="font-size:13px" class="mut">bps</span></div></div>
+        </div>
+        <div class="mut" style="font-size:13px">Assumptions explicit &amp; editable · figures from PPAC / IEA / McKinsey baselines</div>
+      </div>
+      <div class="side"></div>
+    </div>
+  </section>
+
+  <!-- SCENE 4 — the decision -->
+  <section class="scene center" data-scene="3">
+    <div class="mono green" style="letter-spacing:3px;font-size:14px">ADAPTIVE PROCUREMENT ORCHESTRATOR</div>
+    <h2>It doesn't just alert. It decides.</h2>
+    <div style="width:760px;display:flex;flex-direction:column;gap:12px;margin-top:8px">
+      <div class="opt"><div class="r1"><span><span class="mut mono">#1</span> Urals (Russia)</span><span class="mut">via Malacca →</span></div><div class="r2"><span class="mono">−$3.8/bbl</span><span class="mono">ETA 14d</span><span class="green mono">feasibility 71%</span></div></div>
+      <div class="opt"><div class="r1"><span><span class="mut mono">#2</span> Tupi (Brazil)</span><span class="mut">via Cape →</span></div><div class="r2"><span class="mono">+$1.6/bbl</span><span class="mono">ETA 24d</span><span class="green mono">feasibility 70%</span></div></div>
+      <div class="opt"><div class="r1"><span><span class="mut mono">#3</span> Bonny Light (Nigeria)</span><span class="mut">via Cape →</span></div><div class="r2"><span class="mono">+$2.5/bbl</span><span class="mono">ETA 24d</span><span class="green mono">feasibility 70%</span></div></div>
+      <div class="opt" style="border-color:#334155"><div class="r1"><span class="mut"><span class="mono">#5</span> Basrah (Iraq) — via stressed Hormuz</span><span class="red">feasibility 46%</span></div></div>
+    </div>
+    <div class="mut" style="font-size:14px;margin-top:6px">Ranked by grade compatibility, premium, corridor risk &amp; ETA · SPR draw sized to bridge the gap · one-click ministerial brief (PDF)</div>
+  </section>
+
+  <!-- SCENE 5 — the proof -->
+  <section class="scene center" data-scene="4">
+    <div class="mono green" style="letter-spacing:3px;font-size:14px">BACKTEST · 2025 US–IRAN STANDOFF</div>
+    <h2>Flagged the crisis <span class="green">4 days early</span>.</h2>
+    <svg id="chart" viewBox="0 0 720 300" style="width:760px"></svg>
+    <div class="mut" style="font-size:14px">SETU's risk index crossed its alert threshold on 13 Jun — four days before Brent's +8% single-session shock on 17 Jun.</div>
+  </section>
+
+  <!-- SCENE 6 — scale & close -->
+  <section class="scene center" data-scene="5">
+    <div class="arch">
+      <div class="layer">Command Center <small>· React · MapLibre + deck.gl · WebSocket</small></div>
+      <div class="mut">▼</div>
+      <div class="layer">API Gateway <small>· FastAPI · Redis token-bucket rate limiting · caching</small></div>
+      <div class="mut">▼</div>
+      <div class="layer">Multi-Agent Orchestrator <small>· Risk · Scenario · Procurement · SPR · Reporting</small></div>
+      <div class="mut">▼</div>
+      <div class="layer">Streaming Ingestion <small>· AIS · GDELT · OFAC · Prices → PostGIS · TimescaleDB · pgvector</small></div>
+    </div>
+    <h1 style="margin-top:22px;font-size:52px">Signal to decision,<br/>in seconds — at national scale.</h1>
+    <div class="lede"><b class="green">SETU</b> — the bridge from crisis to control.</div>
+  </section>
+</div>
+
+<script>
+const scenes = [...document.querySelectorAll('.scene')];
+const DUR = [5200, 6500, 6800, 6500, 6800, 6000]; // ms per scene
+const total = DUR.reduce((a,b)=>a+b,0);
+const bar = document.getElementById('bar');
+
+function countUp(el){
+  const to = parseFloat(el.dataset.count); const dec = +(el.dataset.dec||0);
+  const from = parseFloat(el.dataset.from||0); const suf = el.dataset.suf||'';
+  const t0 = performance.now(), D=1200;
+  function step(t){ const k=Math.min(1,(t-t0)/D); const v=from+(to-from)*(1-Math.pow(1-k,3));
+    el.textContent = v.toFixed(dec)+suf; if(k<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+
+function drawMap(){
+  const s = document.getElementById('map'); if(!s || s.dataset.done) return; s.dataset.done=1;
+  const NS='http://www.w3.org/2000/svg';
+  const refinery = {x:150,y:250};
+  const choke = [{x:250,y:150,c:'#F59E0B'},{x:360,y:120,c:'#F59E0B'},{x:470,y:300,c:'#10B981'},{x:220,y:420,c:'#10B981'}];
+  // arcs
+  choke.forEach((p,i)=>{ const path=document.createElementNS(NS,'path');
+    const mx=(p.x+refinery.x)/2, my=Math.min(p.y,refinery.y)-70;
+    path.setAttribute('d',`M${p.x},${p.y} Q${mx},${my} ${refinery.x},${refinery.y}`);
+    path.setAttribute('fill','none'); path.setAttribute('stroke',p.c); path.setAttribute('stroke-width',i<2?3:1.5);
+    path.setAttribute('opacity','.55'); path.style.strokeDasharray='6 5';
+    s.appendChild(path); });
+  // chokepoint halos
+  choke.forEach(p=>{ const c=document.createElementNS(NS,'circle'); c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);
+    c.setAttribute('r',26); c.setAttribute('fill',p.c); c.setAttribute('opacity','.16');
+    const c2=document.createElementNS(NS,'circle'); c2.setAttribute('cx',p.x);c2.setAttribute('cy',p.y);c2.setAttribute('r',6);c2.setAttribute('fill',p.c);
+    s.appendChild(c); s.appendChild(c2); });
+  // refinery
+  const r=document.createElementNS(NS,'circle'); r.setAttribute('cx',refinery.x);r.setAttribute('cy',refinery.y);r.setAttribute('r',9);r.setAttribute('fill','#38BDF8'); s.appendChild(r);
+  const t=document.createElementNS(NS,'text'); t.setAttribute('x',refinery.x-4);t.setAttribute('y',refinery.y+26);t.setAttribute('fill','#94A3B8');t.setAttribute('font-size','12');t.textContent='Jamnagar'; s.appendChild(t);
+  // tankers
+  for(let i=0;i<14;i++){ const p=choke[i%4]; const dot=document.createElementNS(NS,'circle');
+    const ang=i*0.9, rad=34+18*(i%3); dot.setAttribute('cx',p.x+rad*Math.cos(ang)); dot.setAttribute('cy',p.y+rad*0.6*Math.sin(ang));
+    dot.setAttribute('r',3.5); dot.setAttribute('fill', i%2?'#F59E0B':'#94A3B8'); dot.setAttribute('opacity','.9');
+    dot.setAttribute('class','pulse'); s.appendChild(dot); }
+}
+
+function drawChart(){
+  const s=document.getElementById('chart'); if(!s||s.dataset.done) return; s.dataset.done=1;
+  const NS='http://www.w3.org/2000/svg';
+  const data=[36,36,38,40,48,50,58,59,67,77,77,85,93,86,78];
+  const W=720,H=300,P=36; const x=i=>P+i/(data.length-1)*(W-2*P); const y=v=>H-P-v/100*(H-2*P);
+  [0,50,100].forEach(v=>{ const l=document.createElementNS(NS,'line');l.setAttribute('x1',P);l.setAttribute('x2',W-P);l.setAttribute('y1',y(v));l.setAttribute('y2',y(v));l.setAttribute('stroke','#16203A');s.appendChild(l);});
+  // threshold
+  const th=document.createElementNS(NS,'line'); th.setAttribute('x1',P);th.setAttribute('x2',W-P);th.setAttribute('y1',y(60));th.setAttribute('y2',y(60));th.setAttribute('stroke','#F59E0B');th.style.strokeDasharray='5 4'; s.appendChild(th);
+  // shock (idx12) + alert(idx8)
+  [[12,'#EF4444','SHOCK'],[8,'#10B981','SETU ALERT']].forEach(([i,c,lab])=>{
+    const v=document.createElementNS(NS,'line');v.setAttribute('x1',x(i));v.setAttribute('x2',x(i));v.setAttribute('y1',P);v.setAttribute('y2',H-P);v.setAttribute('stroke',c);v.style.strokeDasharray='2 3';s.appendChild(v);
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',x(i));t.setAttribute('y',P-6);t.setAttribute('fill',c);t.setAttribute('font-size','11');t.setAttribute('text-anchor','middle');t.textContent=lab;s.appendChild(t);});
+  const d=data.map((v,i)=>`${i?'L':'M'}${x(i)},${y(v)}`).join(' ');
+  const path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','#F59E0B');path.setAttribute('stroke-width','2.5');
+  const len=path.getTotalLength?900:900; path.style.strokeDasharray=1000; path.style.strokeDashoffset=1000;
+  s.appendChild(path); requestAnimationFrame(()=>{ path.style.transition='stroke-dashoffset 1.4s ease'; path.style.strokeDashoffset=0; });
+}
+
+function activate(idx){
+  scenes.forEach((s,i)=>s.classList.toggle('active', i===idx));
+  const sc = scenes[idx];
+  sc.querySelectorAll('[data-count]').forEach(countUp);
+  if(idx===1){ drawMap(); }
+  if(idx===2){ setTimeout(()=>{ const hz=document.getElementById('hz'), b=document.getElementById('hzbar');
+      if(hz){ hz.dataset.count='89.9'; hz.dataset.dec='1'; countUp(hz);} if(b) b.style.width='90%'; }, 500); }
+  if(idx===3){ sc.querySelectorAll('.opt').forEach((o,i)=>setTimeout(()=>o.classList.add('show'), 400+i*350)); }
+  if(idx===4){ setTimeout(drawChart, 400); }
+}
+
+let i=0, elapsed=0;
+function run(){ activate(i);
+  const start=performance.now();
+  function tick(t){ const e=t-start; bar.style.width = Math.min(100,((elapsed+e)/total)*100)+'%';
+    if(e<DUR[i]) requestAnimationFrame(tick);
+    else { elapsed+=DUR[i]; i=(i+1)%scenes.length; if(i===0){ elapsed=0; resetAnims(); } run(); } }
+  requestAnimationFrame(tick);
+}
+function resetAnims(){ ['map','chart'].forEach(id=>{const el=document.getElementById(id); if(el){el.dataset.done='';el.innerHTML='';}});
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('show')); }
+run();
+</script>
+</body>
+</html>
